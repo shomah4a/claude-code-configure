@@ -43,6 +43,17 @@ RUN apt-get install -y --no-install-recommends \
     graphviz \
     && rm -rf /var/lib/apt/lists/*
 
+# mise のインストール
+# インストールスクリプト (curl | sh) は使わず、リリースのバイナリを取得して SHA256 を照合する。
+# バージョンを上げるときは、同じリリースの SHASUMS256.txt にある mise-v<version>-linux-x64 の値で MISE_SHA256 も更新する。
+# MISE_ 接頭辞の変数をコンテナの実行時環境に残さないため ARG にする
+ARG MISE_VERSION=2026.12.2
+ARG MISE_SHA256=dac16fb5eb713f043378f016d1c0b62119e19023e6a469e56504f0f10cb1bab5
+RUN curl -fsSL -o /tmp/mise https://github.com/jdx/mise/releases/download/v${MISE_VERSION}/mise-v${MISE_VERSION}-linux-x64 && \
+    echo "${MISE_SHA256}  /tmp/mise" | sha256sum -c - && \
+    install -m 755 /tmp/mise /usr/local/bin/mise && \
+    rm /tmp/mise
+
 # Node.js 22のインストール
 ENV NODE_VERSION=22.17.1
 RUN curl -fsSL https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-x64.tar.xz \
