@@ -55,6 +55,6 @@
   },
   "feedbackDrafts": "off",
   "feedbackSurveyRate": 0,
-  "remoteControlAtStartup": false,
+  "remoteControlAtStartup": true,
   "idleCompaction": false
 }
